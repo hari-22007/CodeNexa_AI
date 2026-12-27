@@ -1,0 +1,44 @@
+
+semantic_cache:
+  enabled: true
+  redis_url: redis://localhost:6379
+  threshold: 0.85
+  ttl: 86400
+
+tasks:
+  db_path: .codenexa/tasks.db
+
+llm:
+  provider: groq
+  model: openai/gpt-oss-20b
+
+skills:
+  skills_dir: .codenexa/skills
+
+memory:
+  db_path: .memory/memory.db
+  summarize_at_tokens: 4000
+  keep_last_messages: 20
+
+rag:
+  mode: hybrid
+
+vector_store:
+  provider: qdrant
+  retrieval_mode: hybrid
+
+qdrant:
+  collection_name: codenexa_ai_v2
+
+embeddings:
+  provider: google
+  model: gemini-embedding-001
+  dims: 768
+
+chromadb:
+  persist_dir: .chromadb/
+  collection_name: codebase
+
+elasticsearch:
+  url: http://localhost:9200
+  index_name: codebase

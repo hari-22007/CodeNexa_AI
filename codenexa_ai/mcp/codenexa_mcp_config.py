@@ -1,0 +1,31 @@
+
+import os
+import re
+import json
+from pathlib import Path
+
+from dotenv import load_dotenv
+
+load_dotenv()
+
+_CONFIG_PATH = Path(__file__).parent.parent / "codenexa_mcp_servers.json"
+
+
+def load_codenexa_mcp_configs() -> dict:
+    """Return mcp_servers dict from codenexa_mcp_servers.json with env vars resolved.
+
+    CWD is injected at load time so ${CWD} in the config always resolves to the
+    directory where codenexa claude was launched — not the package install location.
+    """
+    os.environ.setdefault("CWD", str(Path.cwd()))
+
+    raw = json.loads(_CONFIG_PATH.read_text())
+
+    # Replace ${VAR} placeholders in the config with actual env var values
+    resolved = re.sub(
+        r"\$\{(\w+)\}",
+        lambda m: os.getenv(m.group(1), ""),
+        json.dumps(raw),
+    )
+
+    return json.loads(resolved).get("mcp_servers", {})

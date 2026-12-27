@@ -33,3 +33,6 @@ __pycache__/
 .venv/
 *.bak
 *.backup
+
+# Local task database
+.codenexa/tasks.db*

@@ -10,7 +10,7 @@ tasks:
 
 llm:
   provider: groq
-  model: openai/gpt-oss-20b
+  model: openai/gpt-oss-120b
 
 skills:
   skills_dir: .codenexa/skills

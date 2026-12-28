@@ -3,6 +3,8 @@ from __future__ import annotations
 
 import json
 
+from langchain_groq import ChatGroq
+
 from pydantic import BaseModel
 from langchain.agents import create_agent
 from langchain.chat_models import init_chat_model
@@ -160,12 +162,14 @@ async def _judge_task(task: dict, agent_output: str) -> _JudgeVerdict:
         task.get("acceptance_criteria")
     )
 
+    from pathlib import Path
+    files = "".join(f"\n--- {f} ---\n{Path(f).read_text(errors='ignore')[:1500]}" for f in _parse_json_field(task.get("output_files")) if Path(f).is_file())
     user_message = f"""TASK: {task['title']}
 DESCRIPTION: {task['description']}
 ACCEPTANCE CRITERIA: {json.dumps(criteria, indent=2)}
 
 AGENT OUTPUT:
-{agent_output[:2000]}"""
+{agent_output[:2000]}\n\nFILES ON DISK:{files[:4000]}"""
 
     result = await judge_agent.ainvoke(
         {"messages": [{"role": "user", "content": user_message}]}
@@ -193,10 +197,12 @@ async def run_subtask_agent(
     provider = config["llm"]["provider"]
     model = config["llm"]["model"]
 
-    llm = init_chat_model(
-        f"{provider}:{model}",
+    llm = ChatGroq(
+        model=model,
         temperature=0,
-        max_tokens=3000,
+        max_tokens=6000,
+        reasoning_effort="low",
+        include_reasoning=False,
     )
 
     tools = _TOOLS_BY_TYPE.get(

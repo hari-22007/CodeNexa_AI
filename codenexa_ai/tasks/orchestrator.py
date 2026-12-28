@@ -63,6 +63,8 @@ class TaskOrchestrator:
             )
 
             if pending == 0 and in_progress == 0:
+                if progress.get("completed", 0) + progress.get("skipped", 0) == total:
+                    with self.store._conn() as conn: conn.execute("UPDATE projects SET status = ? WHERE id = ?", ("completed", project_id))
                 _print_final_summary(progress)
                 break
 

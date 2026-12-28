@@ -47,7 +47,7 @@ flowchart TD
 | Agent Framework | LangChain |
 | Workflow & Checkpointing | LangGraph |
 | LLM Provider | Groq (current configuration) |
-| LLM Model | openai/gpt-oss-20b |
+| LLM Model | openai/gpt-oss-120b |
 | Embeddings | Google Gemini |
 | Vector Database | Qdrant |
 | Alternative Vector Store | ChromaDB |
@@ -109,7 +109,7 @@ The `config.yaml` file controls the main project settings.
 ```yaml
 llm:
   provider: groq
-  model: openai/gpt-oss-20b
+  model: openai/gpt-oss-120b
 
 embeddings:
   provider: google

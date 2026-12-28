@@ -163,13 +163,13 @@ async def _judge_task(task: dict, agent_output: str) -> _JudgeVerdict:
     )
 
     from pathlib import Path
-    files = "".join(f"\n--- {f} ---\n{Path(f).read_text(errors='ignore')[:1500]}" for f in _parse_json_field(task.get("output_files")) if Path(f).is_file())
+    files = "".join(f"\n--- {f} ---\n{Path(f).read_text(errors='ignore')[:4000]}" for f in _parse_json_field(task.get("output_files")) if Path(f).is_file())
     user_message = f"""TASK: {task['title']}
 DESCRIPTION: {task['description']}
 ACCEPTANCE CRITERIA: {json.dumps(criteria, indent=2)}
 
 AGENT OUTPUT:
-{agent_output[:2000]}\n\nFILES ON DISK:{files[:4000]}"""
+{agent_output[:4000]}\n\nFILES ON DISK:{files[:8000]}"""
 
     result = await judge_agent.ainvoke(
         {"messages": [{"role": "user", "content": user_message}]}
